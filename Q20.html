@@ -1,0 +1,47 @@
+<h3 id="question"></h3>
+<div id="options"></div>
+<p id="score">Score: 0</p>
+
+<script>
+let quiz = [
+    {
+        question: "What is HTML?",
+        options: ["Language", "Browser", "Database", "OS"],
+        answer: "Language"
+    },
+    {
+        question: "What is CSS?",
+        options: ["Styling", "Programming", "Database", "Server"],
+        answer: "Styling"
+    },
+    {
+        question: "What is API?",
+        options: ["Interface", "Browser", "OS", "File"],
+        answer: "Interface"
+    }
+];
+
+let score = 0;
+
+let q = quiz[Math.floor(Math.random() * quiz.length)];
+
+document.getElementById("question").innerHTML = q.question;
+
+q.options.forEach(option => {
+    let btn = document.createElement("button");
+    btn.textContent = option;
+
+    btn.onclick = function() {
+        if (option === q.answer) {
+            score += 2;
+        }
+
+        document.getElementById("score").innerHTML =
+            "Score: " + score;
+    };
+
+    document.getElementById("options").appendChild(btn);
+});
+</script>
+
+
