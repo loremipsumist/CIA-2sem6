@@ -1,0 +1,14 @@
+<div id="weather"></div>
+
+<script>
+fetch("https://wttr.in/Belagavi?format=j1")
+.then(response => response.json())
+.then(data => {
+    let city = "Belagavi";
+    let temp = data.current_condition[0].temp_C;
+
+    document.getElementById("weather").innerHTML =
+        city + " Temperature: " + temp + "°C";
+})
+.catch(error => console.log(error));
+</script>
